@@ -1,118 +1,271 @@
-# Telecom-Customer-Churn-Data-Analysis
+# Telecom Customer Churn & Retention Analytics
 
-End-to-end churn analytics project covering data cleaning, star-schema data modeling, SQL business analysis, and an interactive Power BI dashboard — built to identify why customers leave and what a telecom provider can do about it.
+An end-to-end data analytics project that analyzes telecom customer churn, identifies high-risk customer segments, and uncovers factors influencing customer retention using Python, SQL, SQLite, and Power BI.
 
-## Business Problem
+## Project Overview
 
-Analyze customer churn for a telecommunications company, identify the key factors associated with churn, and provide actionable insights to improve customer retention.
+Customer churn is a major challenge for telecommunications companies. Understanding why customers leave helps businesses improve customer satisfaction, strengthen retention strategies, and protect recurring revenue.
 
-## Key Result
+This project analyzes customer demographics, services, contract types, payment methods, tenure, and monthly charges to identify important churn patterns and revenue at risk.
 
-- **7,043 customers analyzed → 26.5% overall churn rate**
-- Highest-risk segment: **month-to-month contract + fiber-optic internet + tenure under 12 months**
-- Full findings and recommendations: [`Docs_and_Architecture/Customer_Churn_Insights_Report.docx`](./Docs_and_Architecture/Customer_Churn_Insights_Report.docx).
+## Objectives
 
-## Tech Stack
+- Analyze overall customer churn rate.
+- Identify contract types with the highest churn.
+- Understand the relationship between customer tenure and churn.
+- Analyze churn across internet services and payment methods.
+- Examine the impact of Tech Support and Online Security.
+- Identify high-risk customer segments.
+- Estimate monthly revenue at risk.
+- Build an interactive Power BI dashboard.
 
-| Stage | Tool |
+## Tools & Technologies
+
+| Tool | Purpose |
 |---|---|
-| Data Cleaning & EDA | Python (Pandas, Matplotlib) |
-| Data Modeling | MySQL (star schema) |
-| Business Analysis | SQL |
-| Reporting & Dashboard | Power BI |
+| Python | Data cleaning and exploratory data analysis |
+| Pandas, NumPy | Data manipulation |
+| Matplotlib, Seaborn | Data visualization |
+| SQL | Business analysis and querying |
+| SQLite | Database management |
+| Power BI | Interactive dashboard development |
+| Jupyter Notebook | Python analysis environment |
+| Git & GitHub | Version control and project hosting |
+
+## Project Structure
+
+```text
+Telecom-Customer-Churn-Data-Analysis/
+│
+├── Data/
+│   ├── customer_churn_raw.csv
+│   └── customer_churn_cleaned.csv
+│
+├── Docs_and_Architecture/
+│   ├── Customer_Churn_Insights_Report.docx
+│   ├── Star schema.png
+│   └── star schema.mwb
+│
+├── PowerBI_Dashboard/
+│   ├── Customer_Churn_Analysis.pbix
+│   └── Customer_Churn_Analysis.pdf
+│
+├── Python_EDA/
+│   ├── Customer Churn EDA Analysis.ipynb
+│   └── customer_churn_cleaned.csv
+│
+├── SQL_Scripts/
+│   ├── 01_staging.sql
+│   ├── 02_star_schema.sql
+│   ├── 02_star_schema_sqlite.sql
+│   ├── 03_validation.sql
+│   ├── 04_business_questions.sql
+│   ├── 04_business_questions_sqlite.sql
+│   ├── Customer_Churn_Analysis.sql
+│   └── Output Screenshots/
+│
+├── setup_telecom_db.py
+├── load_telecom_data.py
+├── run_business_questions.py
+├── .gitignore
+└── README.md
+```
 
 ## Project Workflow
 
+### 1. Data Cleaning & Preparation – Python
+
+- Loaded the raw telecom customer dataset.
+- Inspected missing values and data types.
+- Cleaned and prepared customer records.
+- Generated the cleaned dataset for further analysis.
+
+### 2. Exploratory Data Analysis – Python
+
+Performed exploratory analysis to understand:
+
+- Customer demographics.
+- Contract types.
+- Customer tenure.
+- Internet services.
+- Payment methods.
+- Monthly charges and churn distribution.
+
+### 3. Database Design – SQL
+
+Designed a relational star schema consisting of:
+
+- `dim_customer`
+- `dim_contract`
+- `dim_service`
+- `dim_payment`
+- `fact_churn`
+
+Loaded the cleaned customer data into SQLite and validated the database tables.
+
+### 4. SQL Business Analysis
+
+Executed business queries to investigate:
+
+1. Overall customer churn rate.
+2. Churn by contract type.
+3. Churn by customer tenure.
+4. Churn by internet service.
+5. Churn by payment method.
+6. Impact of Tech Support on churn.
+7. Impact of Online Security on churn.
+8. Average monthly charges by churn status.
+9. High-risk customer segments.
+
+### 5. Power BI Dashboard
+
+Developed an interactive dashboard with two pages:
+
+**Page 1 – Executive Overview**
+- Total Customers
+- Churned Customers
+- Churn Rate
+- Monthly Revenue
+- Revenue at Risk
+- Churn by Contract Type
+- Churn by Tenure Group
+- Churn by Internet Service
+- Churn by Payment Method
+- Customer Demographics
+
+**Page 2 – Risk & Retention**
+- High-Risk Customer Segments
+- High-Value Customers with Churn
+- New Customer Churn
+- Tech Support Impact
+- Online Security Impact
+- Revenue at Risk Analysis
+
+## Key Business Findings
+
+| Metric | Result |
+|---|---:|
+| Total Customers | 7,043 |
+| Churned Customers | 1,869 |
+| Overall Churn Rate | 26.54% |
+| Total Monthly Revenue | $456.11K |
+| Revenue at Risk | $139.09K |
+| Revenue at Risk as % of Monthly Revenue | 30.49% |
+
+### Important Insights
+
+**1. Contract Type**
+
+Month-to-month customers have the highest churn rate at 42.71%, compared with 11.27% for one-year contracts and 2.83% for two-year contracts.
+
+**2. Customer Tenure**
+
+Customers with 0–12 months of tenure have a churn rate of 47.44%, making early customer retention an important business priority.
+
+**3. Payment Method**
+
+Customers using electronic checks have the highest churn rate at 45.29%.
+
+**4. Internet Service**
+
+Fiber optic customers have a churn rate of 41.89%.
+
+**5. Customer Support**
+
+Customers without Tech Support have a churn rate of 41.64%, compared with 15.17% among customers with Tech Support.
+
+**6. Online Security**
+
+Customers without Online Security have a churn rate of 41.77%, compared with 14.61% among customers with Online Security.
+
+**7. Revenue Impact**
+
+Churned customers have average monthly charges of $74.42, compared with $61.27 for retained customers.
+
+**8. High-Risk Segment**
+
+The combination of month-to-month contracts, 0–12 months of tenure, and fiber optic internet has a churn rate of 70.20% among 916 customers.
+
+## Business Recommendations
+
+- Introduce targeted retention offers for month-to-month customers.
+- Improve onboarding and engagement during the first 12 months.
+- Investigate customer concerns related to electronic check payments.
+- Improve customer support and online security service adoption.
+- Develop targeted retention strategies for high-risk fiber optic customers.
+- Monitor revenue at risk through regular business intelligence reporting.
+
+*These findings show associations between customer characteristics and churn; they do not establish causation.*
+
+## How to Run the Project
+
+### Prerequisites
+
+- Python 3.x
+- Jupyter Notebook
+- SQLite
+- Power BI Desktop
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/Gayathri-9390/telecom-customer-churn-analysis.git
+cd telecom-customer-churn-analysis
 ```
-Raw CSV → Python (clean + explore) → cleaned CSV
-        → MySQL (staging → star schema → validation → business questions)
-        → Power BI (interactive dashboard)
-        → Word report (insights & recommendations)
+
+### Step 2: Install Python libraries
+
+```bash
+pip install pandas numpy matplotlib seaborn jupyter
 ```
 
-## Folder Structure
+### Step 3: Create the SQLite database
 
-```
-├── Data/
-│   ├── telco_churn_unclean.csv        # raw source data
-│   └── customer_churn_cleaned.csv     # cleaned output from Python
-├── SQL_Scripts/
-│   ├── 01_staging.sql                 # staging table + load
-│   ├── 02_star_schema.sql             # dimension & fact tables
-│   ├── 03_validation.sql              # row counts, referential integrity checks
-│   ├── 04_business_questions.sql      # the 10 business questions
-│   └── Customer_Churn_Analysis_SQL_file.sql   # full master script
-├── Python/
-│   └── Customer_Churn_EDA_Analysis.ipynb      # cleaning + exploratory analysis
-├── PowerBI_Dashboard/
-│   └── Customer_churn.pbix            # interactive Power BI dashboard
-├── Docs_and_Architecture/
-│   ├── Customer_Churn_Insights_Report.docx    # client-facing insights report
-│   ├── star_schema.mwb                # MySQL Workbench data model
-│   └── Star_schema.png                # data model diagram
-└── Output_Screenshots/
-    └── Q1_output ... Q10_output        # SQL results for each business question
+```bash
+python setup_telecom_db.py
 ```
 
-## Data Model
+### Step 4: Load the cleaned dataset
 
-Star schema built in MySQL: one fact table (`fact_churn`) linked to four dimensions.
+```bash
+python load_telecom_data.py
+```
 
-| Table | Type | Grain / Purpose |
-|---|---|---|
-| `fact_churn` | Fact | One row per customer — charges, churn outcome, FKs to all dimensions |
-| `dim_customer` | Dimension | Demographics, tenure, tenure group |
-| `dim_contract` | Dimension | Contract type, paperless billing |
-| `dim_service` | Dimension | Full service bundle (internet, phone, security, support, streaming) |
-| `dim_payment` | Dimension | Payment method |
+### Step 5: Execute SQL business questions
 
-See `Docs_and_Architecture/Star_schema.png` for the full diagram.
+```bash
+python run_business_questions.py
+```
 
-## Data Cleaning Summary
+### Step 6: Explore the Python notebook
 
-- Removed 5 duplicate records (7,048 → 7,043 rows)
-- Resolved missing `total_charges` values (imputed from `monthly_charges` for zero-tenure customers)
-- Converted `monthly_charges` / `total_charges` from text to numeric
-- Standardized inconsistent category labels (e.g. `month to month` → `Month-to-month`)
-- Engineered a `tenure_group` feature (0–12, 13–24, 25–48, 49+ months)
+Open:
 
-## Business Questions Answered
+`Python_EDA/Customer Churn EDA Analysis.ipynb`
 
-1. What is the overall churn rate? → **26.54%**
-2. Which contract type has the highest churn? → **Month-to-month (42.7%)**
-3. Are new customers more likely to churn? → **Yes — 47.4% in first 12 months vs. 9.5% at 49+ months**
-4. Which internet service has the highest churn? → **Fiber optic (41.9%)**
-5. Which payment method has the highest churn? → **Electronic check (45.3%)**
-6. Does Tech Support reduce churn? → **Yes — 41.6% without vs. 15.2% with**
-7. Does Online Security relate to lower churn? → **Yes — 41.8% without vs. 14.6% with**
-8. Do higher monthly charges relate to higher churn? → **Yes — $74.42 avg. for churned vs. $61.27 for retained**
-9. Which customer segments are most at risk? → **New, month-to-month, fiber-optic customers**
-10. What actions can reduce churn? → See recommendations below
+### Step 7: Open the Power BI dashboard
 
-Full queries: [`SQL_Scripts/Customer_Churn_Analysis_SQL_file.sql`](./SQL_Scripts/Customer_Churn_Analysis_SQL_file.sql) · Results: [`Output_Screenshots/`](./Output_Screenshots/)
+Open:
 
-## Recommendations
+`PowerBI_Dashboard/Customer_Churn_Analysis.pbix`
 
-1. Target new, month-to-month fiber customers with proactive retention outreach
-2. Incentivize migration from month-to-month to one/two-year contracts
-3. Investigate the fiber-optic customer experience (price, reliability, expectations)
-4. Promote Tech Support and Online Security add-ons at onboarding
-5. Encourage migration off electronic check to automatic payment methods
-6. Build a dedicated retention track for senior-citizen customers
-7. Prioritize retention spend on high-monthly-value, high-risk customers
+## Project Deliverables
 
-## Dashboard
-
-The Power BI dashboard (`PowerBI_Dashboard/Customer_churn.pbix`) provides an interactive view of churn KPIs by contract, tenure, service, and payment method, intended for ongoing monitoring as new billing data is loaded.
-
-## How to Reproduce
-
-1. **Python**: Open `Python/Customer_Churn_EDA_Analysis.ipynb`, point it at `Data/telco_churn_unclean.csv`, and run all cells. This produces `customer_churn_cleaned.csv`.
-2. **MySQL**: Run `SQL_Scripts/Customer_Churn_Analysis_SQL_file.sql` (or the split `01`–`04` scripts in order) against a MySQL instance to build the staging table, star schema, and run the business-question queries.
-3. **Power BI**: Open `PowerBI_Dashboard/Customer_churn.pbix` and refresh the data source to point at your MySQL instance or the cleaned CSV.
+- Cleaned customer dataset.
+- Python EDA notebook.
+- SQL scripts and database schema.
+- SQLite database setup and execution scripts.
+- Power BI interactive dashboard.
+- PDF dashboard export.
+- Customer churn insights report.
 
 ## Author
 
-- **Rahul M Ramchandani**
-- **Email:** [rahulramchand505@gmail.com](mailto:rahulramchand505@gmail.com)
-- **LinkedIn:** [Rahul M Ramchandani](https://www.linkedin.com/in/rahul-m-ramchandani/)
+**Gayathri Kadiyala**
+
+GitHub: https://github.com/Gayathri-9390
+
+LinkedIn: https://linkedin.com/in/gayathrikadiyala/
+
+---
+*This project was developed for practical learning and portfolio demonstration of data analytics, SQL business analysis, Python EDA, and Power BI reporting.*
